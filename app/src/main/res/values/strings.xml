@@ -4,6 +4,12 @@
     <string name="pref_level_key" translatable="false">list_computer_power</string>
     <string name="pref_who_first_key" translatable="false">switch_computer_first</string>
     <string name="pref_piece_style_key" translatable="false">list_chess_style</string>
+    <string name="pref_board_color_key" translatable="false">list_board_color</string>
+    <string name="pref_board_color_title">Board Color</string>
+    <string name="pref_board_color_summary">Board Color:%s</string>
+    <string name="pref_retract_steps_key" translatable="false">list_retract_steps</string>
+    <string name="pref_retract_steps_title">Retract Steps</string>
+    <string name="pref_retract_steps_summary">Max Retract Steps:%s</string>
     <string name="github_user_page" translatable="false">https://huzongyao.github.io</string>
     <string name="github_project_page" translatable="false">https://github.com/huzongyao/JChineseChess</string>
     <string name="github_release_page" translatable="false">https://github.com/huzongyao/JChineseChess/releases</string>

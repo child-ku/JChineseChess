@@ -43,6 +43,8 @@ public class MainActivity extends AppCompatActivity
     private boolean mComputerFlip;
     private int mPieceStyle;
     private int mAILevel;
+    private int mBoardColor;
+    private int mRetractSteps;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +92,7 @@ public class MainActivity extends AppCompatActivity
         loadDefaultConfig();
         mGameLogic.setLevel(mAILevel);
         mGameBoard.setPieceTheme(mPieceStyle);
+        mGameBoard.setBoardColor(mBoardColor);
         mGameBoard.invalidate();
     }
 
@@ -108,6 +111,9 @@ public class MainActivity extends AppCompatActivity
         mComputerFlip = mPreference.getBoolean(getString(R.string.pref_who_first_key), false);
         mPieceStyle = Integer.parseInt(mPreference.getString(getString(R.string.pref_piece_style_key), "0"));
         mAILevel = Integer.parseInt(mPreference.getString(getString(R.string.pref_level_key), "0"));
+        mBoardColor = Integer.parseInt(mPreference.getString(getString(R.string.pref_board_color_key), "0"));
+        mRetractSteps = Integer.parseInt(mPreference.getString(getString(R.string.pref_retract_steps_key), "512"));
+        GameConfig.MAX_HISTORY_SIZE = mRetractSteps;
     }
 
     private void initSoundPool() {
@@ -128,6 +134,7 @@ public class MainActivity extends AppCompatActivity
         mGameLogic.setCallback(this);
         mGameLogic.setLevel(mAILevel);
         mGameBoard.setPieceTheme(mPieceStyle);
+        mGameBoard.setBoardColor(mBoardColor);
         // load last saved game
         String lastFen = mPreference.getString(GameConfig.PREF_LAST_FEN, "");
         if (StringUtils.isEmpty(lastFen)) {
