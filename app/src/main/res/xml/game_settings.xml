@@ -5,6 +5,11 @@
         android:key="@string/pref_sound_key"
         android:summary="@string/pref_sound_summary"
         android:title="@string/pref_sound_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="@string/pref_music_key"
+        android:summary="Enable background music"
+        android:title="Background Music" />
     <ListPreference
         android:defaultValue="0"
         android:dialogTitle="@string/pref_handicap_title"

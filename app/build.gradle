@@ -1,7 +1,7 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 31
+    compileSdkVersion 32
 
     signingConfigs {
         demokey {
@@ -14,7 +14,7 @@ android {
     defaultConfig {
         applicationId "com.hzy.chinese.jchess"
         minSdkVersion 15
-        targetSdkVersion 31
+        targetSdkVersion 32
         versionCode 5
         versionName "1.0.4"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"

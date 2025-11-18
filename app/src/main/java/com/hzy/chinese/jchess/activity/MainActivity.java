@@ -20,9 +20,11 @@ import com.hzy.chinese.jchess.R;
 import com.hzy.chinese.jchess.game.GameConfig;
 import com.hzy.chinese.jchess.game.GameLogic;
 import com.hzy.chinese.jchess.game.IGameCallback;
+import com.hzy.chinese.jchess.game.MusicManager;
 import com.hzy.chinese.jchess.view.GameBoardView;
 
 import java.util.LinkedList;
+import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -34,15 +36,16 @@ public class MainActivity extends AppCompatActivity
     GameBoardView mGameBoard;
     @BindView(R.id.game_progress)
     ProgressBar mGameProgress;
-    private SoundPool mSoundPool;
-    private LinkedList<Integer> mSoundList;
     private GameLogic mGameLogic;
+    private SoundPool mSoundPool;
+    private List<Integer> mSoundList;
     private SharedPreferences mPreference;
     private boolean mSoundEnable;
     private int mHandicapIndex;
     private boolean mComputerFlip;
     private int mPieceStyle;
     private int mAILevel;
+    private MusicManager mMusicManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +56,7 @@ public class MainActivity extends AppCompatActivity
         loadDefaultConfig();
         initSoundPool();
         initGameLogic();
+        initMusicManager();
     }
 
     @Override
@@ -80,6 +84,10 @@ public class MainActivity extends AppCompatActivity
             case R.id.main_menu_about:
                 startActivity(new Intent(this, AboutActivity.class));
                 break;
+            case R.id.main_menu_endgame:
+                Intent intent_endgame = EndgameActivity.newIntent(this, 1);
+                startActivity(intent_endgame);
+                break;
         }
         return super.onOptionsItemSelected(item);
     }
@@ -91,6 +99,19 @@ public class MainActivity extends AppCompatActivity
         mGameLogic.setLevel(mAILevel);
         mGameBoard.setPieceTheme(mPieceStyle);
         mGameBoard.invalidate();
+        if (mMusicManager != null) {
+            mMusicManager.startMusic();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // save last game
+        mPreference.edit().putString(GameConfig.PREF_LAST_FEN, mGameLogic.getCurrentFen()).apply();
+        if (mMusicManager != null) {
+            mMusicManager.pauseMusic();
+        }
     }
 
     @Override
@@ -98,7 +119,6 @@ public class MainActivity extends AppCompatActivity
         if (mSoundPool != null) {
             mSoundPool.release();
         }
-        mPreference.edit().putString(GameConfig.PREF_LAST_FEN, mGameLogic.getCurrentFen()).apply();
         super.onDestroy();
     }
 
@@ -123,6 +143,11 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    private void initMusicManager() {
+        mMusicManager = MusicManager.getInstance(this);
+        mMusicManager.startMusic();
+    }
+    
     private void initGameLogic() {
         mGameLogic = mGameBoard.getGameLogic();
         mGameLogic.setCallback(this);

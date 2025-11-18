@@ -1,5 +1,6 @@
 <resources>
     <string name="pref_sound_key" translatable="false">switch_sound</string>
+    <string name="pref_music_key" translatable="false">music_switch</string>
     <string name="pref_handicap_key" translatable="false">list_handicap</string>
     <string name="pref_level_key" translatable="false">list_computer_power</string>
     <string name="pref_who_first_key" translatable="false">switch_computer_first</string>
@@ -41,4 +42,9 @@
     <string name="j_chinese_chess">JChineseChess</string>
     <string name="my_github">My GitHub</string>
     <string name="web_view_refresh">Refresh</string>
+    <string name="endgame_level_info">Level: %d</string>
+    <string name="endgame_restarted">Level restarted!</string>
+    <string name="endgame_all_completed">Congratulations! All levels completed!</string>
+    <string name="endgame_not_found">Endgame not found!</string>
+    <string name="menu_endgame">Endgame Mode</string>
 </resources>
