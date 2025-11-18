@@ -248,6 +248,12 @@ public class GameLogic implements Runnable {
             showMessage(response < 0 ?
                     R.string.congratulations_you_win : R.string.you_lose_and_try_again);
             return true;
+        } else if (pos.isStalemate()) {
+            // 困闭检测：无子可动且未被将军，判负
+            playSound(response < 0 ? RESP_WIN : RESP_LOSS);
+            showMessage(response < 0 ?
+                    R.string.congratulations_you_win : R.string.you_lose_and_try_again);
+            return true;
         }
         int vlRep = pos.repStatus(3);
         if (vlRep > 0) {
@@ -285,7 +291,7 @@ public class GameLogic implements Runnable {
             playSound(RESP_ILLEGAL);
             return null;
         }
-        playSound(RESP_MOVE2);
+        playSound(RESP_MOVE2); // 悔棋音效
         return mHistoryList.pollLast();
     }
 }

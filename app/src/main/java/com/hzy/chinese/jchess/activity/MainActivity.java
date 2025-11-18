@@ -14,8 +14,7 @@ import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.blankj.utilcode.util.SnackbarUtils;
-import com.blankj.utilcode.util.StringUtils;
+import com.google.android.material.snackbar.Snackbar;
 import com.hzy.chinese.jchess.R;
 import com.hzy.chinese.jchess.game.GameConfig;
 import com.hzy.chinese.jchess.game.GameLogic;
@@ -130,7 +129,7 @@ public class MainActivity extends AppCompatActivity
         mGameBoard.setPieceTheme(mPieceStyle);
         // load last saved game
         String lastFen = mPreference.getString(GameConfig.PREF_LAST_FEN, "");
-        if (StringUtils.isEmpty(lastFen)) {
+        if (lastFen == null || lastFen.isEmpty()) {
             mGameLogic.restart(mComputerFlip, mHandicapIndex);
         } else {
             showMessage(getString(R.string.load_last_game_finish));
@@ -152,8 +151,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void showMessage(String message) {
-        SnackbarUtils.with(mGameBoard).setDuration(SnackbarUtils.LENGTH_LONG)
-                .setMessage(message).show();
+        Snackbar.make(mGameBoard, message, Snackbar.LENGTH_LONG).show();
     }
 
     @Override

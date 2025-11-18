@@ -9,7 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.blankj.utilcode.util.AppUtils;
+
 import com.hzy.chinese.jchess.R;
 
 import butterknife.BindView;
@@ -38,8 +38,12 @@ public class AboutActivity extends AppCompatActivity {
     }
 
     private void setupVersionInfo() {
-        String versionName = AppUtils.getAppVersionName();
-        mVersionName.setText(versionName);
+        try {
+            String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            mVersionName.setText(versionName);
+        } catch (Exception e) {
+            mVersionName.setText("1.0");
+        }
     }
 
     @Override
