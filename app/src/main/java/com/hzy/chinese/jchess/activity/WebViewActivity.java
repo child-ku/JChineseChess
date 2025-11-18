@@ -18,8 +18,10 @@ import android.widget.ProgressBar;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.blankj.utilcode.util.NetworkUtils;
-import com.blankj.utilcode.util.StringUtils;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.content.Context;
+
 import com.hzy.chinese.jchess.R;
 
 import butterknife.BindView;
@@ -55,7 +57,7 @@ public class WebViewActivity extends AppCompatActivity {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
         setupWebView();
-        if (!StringUtils.isEmpty(mInitUrl)) {
+        if (mInitUrl != null && !mInitUrl.isEmpty()) {
             mWebViewWeb.loadUrl(mInitUrl);
         }
     }
@@ -83,7 +85,9 @@ public class WebViewActivity extends AppCompatActivity {
         webSettings.setDomStorageEnabled(true);
         webSettings.setDatabaseEnabled(true);
         webSettings.setAppCacheEnabled(true);
-        if (NetworkUtils.isConnected()) {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo networkInfo = connectivityManager.getActiveNetworkInfo();
+        if (networkInfo != null && networkInfo.isConnected()) {
             webSettings.setCacheMode(WebSettings.LOAD_NORMAL);
         } else {
             webSettings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);

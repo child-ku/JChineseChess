@@ -3,8 +3,9 @@ package com.hzy.chinese.jchess.activity;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.content.Intent;
 
-import com.blankj.utilcode.util.ActivityUtils;
+
 import com.hzy.chinese.jchess.R;
 import com.hzy.chinese.jchess.game.GameConfig;
 import com.hzy.chinese.jchess.xqwlight.Position;
@@ -48,7 +49,8 @@ public class SplashActivity extends Activity {
     }
 
     private void startGame() {
-        ActivityUtils.startActivity(MainActivity.class);
+        Intent intent = new Intent(this, MainActivity.class);
+        startActivity(intent);
         finish();
     }
 }

@@ -1000,7 +1000,15 @@ public class Position {
 			}
 		}
 		return true;
-	}
+    }
+
+    /**
+     * 检测是否困闭（无子可动且未被将军）
+     * @return true if stalemate
+     */
+    public boolean isStalemate() {
+        return !checked() && isMate();
+    }
 
 	public int mateValue() {
 		return distance - MATE_VALUE;
