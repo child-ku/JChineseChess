@@ -31,6 +31,7 @@ public class GameLogic implements Runnable {
     private volatile boolean thinking = false;
     private boolean flipped = false;
     private int level = 0;
+    private int handicapFirstMove = 0; // 让先步数，0-3
     private Position pos = new Position();
     private Search search = new Search(pos, 16);
     private Deque<String> mHistoryList = new ArrayDeque<>();
@@ -49,6 +50,10 @@ public class GameLogic implements Runnable {
 
     public void setLevel(int level) {
         this.level = level;
+    }
+    
+    public void setHandicapFirstMove(int handicapFirstMove) {
+        this.handicapFirstMove = Math.min(Math.max(handicapFirstMove, 0), 3);
     }
 
     public void setCallback(IGameCallback callback) {
@@ -115,7 +120,16 @@ public class GameLogic implements Runnable {
     private void startPlay() {
         pos.fromFen(currentFen);
         sqSelected = mvLast = 0;
-        if (flipped && pos.sdPlayer == 0) {
+        
+        // 实现让先逻辑
+        if (handicapFirstMove > 0 && !pos.isMate()) {
+            int movesMade = 0;
+            // 红方让先，所以不管当前玩家是谁，红方都要先自动走handicapFirstMove步
+            while (movesMade < handicapFirstMove && pos.sdPlayer == 0 && !pos.isMate()) {
+                thinking();
+                movesMade++;
+            }
+        } else if (flipped && pos.sdPlayer == 0) {
             thinking();
         } else {
             mGameView.postRepaint();

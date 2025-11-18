@@ -28,6 +28,14 @@
         android:title="@string/pref_who_first_title" />
     <ListPreference
         android:defaultValue="0"
+        android:dialogTitle="@string/pref_handicap_first_move_title"
+        android:entries="@array/handicap_first_move_types"
+        android:entryValues="@array/handicap_first_move_types_value"
+        android:key="@string/pref_handicap_first_move_key"
+        android:summary="@string/pref_handicap_first_move_summary"
+        android:title="@string/pref_handicap_first_move_title" />
+    <ListPreference
+        android:defaultValue="0"
         android:dialogTitle="@string/pref_piece_title"
         android:entries="@array/layout_piece_style"
         android:entryValues="@array/layout_piece_style_value"

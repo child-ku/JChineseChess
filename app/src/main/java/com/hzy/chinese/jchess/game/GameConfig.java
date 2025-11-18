@@ -27,6 +27,12 @@ public class GameConfig {
 
     public static final int PIECE_THEME_CARTOON = 0;
     public static final int PIECE_THEME_WOOD = 1;
+    
+    // 让先模式常量
+    public static final int HANDICAP_FIRST_MOVE_0 = 0;
+    public static final int HANDICAP_FIRST_MOVE_1 = 1;
+    public static final int HANDICAP_FIRST_MOVE_2 = 2;
+    public static final int HANDICAP_FIRST_MOVE_3 = 3;
 
     public static final int[] SOUND_RES_ARRAY = {
             R.raw.click, R.raw.illegal, R.raw.move,
