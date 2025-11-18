@@ -40,6 +40,7 @@ public class MainActivity extends AppCompatActivity
     private SharedPreferences mPreference;
     private boolean mSoundEnable;
     private int mHandicapIndex;
+    private int mHandicapFirstMove;
     private boolean mComputerFlip;
     private int mPieceStyle;
     private int mAILevel;
@@ -89,6 +90,7 @@ public class MainActivity extends AppCompatActivity
         super.onResume();
         loadDefaultConfig();
         mGameLogic.setLevel(mAILevel);
+        mGameLogic.setHandicapFirstMove(mHandicapFirstMove);
         mGameBoard.setPieceTheme(mPieceStyle);
         mGameBoard.invalidate();
     }
@@ -105,6 +107,7 @@ public class MainActivity extends AppCompatActivity
     private void loadDefaultConfig() {
         mSoundEnable = mPreference.getBoolean(getString(R.string.pref_sound_key), true);
         mHandicapIndex = Integer.parseInt(mPreference.getString(getString(R.string.pref_handicap_key), "0"));
+        mHandicapFirstMove = Integer.parseInt(mPreference.getString(getString(R.string.pref_handicap_first_move_key), "0"));
         mComputerFlip = mPreference.getBoolean(getString(R.string.pref_who_first_key), false);
         mPieceStyle = Integer.parseInt(mPreference.getString(getString(R.string.pref_piece_style_key), "0"));
         mAILevel = Integer.parseInt(mPreference.getString(getString(R.string.pref_level_key), "0"));
@@ -127,6 +130,7 @@ public class MainActivity extends AppCompatActivity
         mGameLogic = mGameBoard.getGameLogic();
         mGameLogic.setCallback(this);
         mGameLogic.setLevel(mAILevel);
+        mGameLogic.setHandicapFirstMove(mHandicapFirstMove);
         mGameBoard.setPieceTheme(mPieceStyle);
         // load last saved game
         String lastFen = mPreference.getString(GameConfig.PREF_LAST_FEN, "");

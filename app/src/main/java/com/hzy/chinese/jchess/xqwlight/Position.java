@@ -291,9 +291,28 @@ public class Position {
 
 	public static final String[] STARTUP_FEN = {
 		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1",	//不让子
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1",	//让左车
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABN1 w - - 0 1",	//让右车
 		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/R1BAKABNR w - - 0 1",	//让左马
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNB1KABNR w - - 0 1",	//让右马
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/RNBAKABNR w - - 0 1",	//让左炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBA1ABNR w - - 0 1",	//让右炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/11BAKABN1 w - - 0 1",	//让双车
 		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/R1BAKAB1R w - - 0 1",	//让双马
-		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/9/1C5C1/9/RN2K2NR w - - 0 1",	//让九子
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/RNBA1ABN1 w - - 0 1",	//让双炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/11BAKABNR w - - 0 1",	//让左车+左马
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/1NBAKABN1 w - - 0 1",	//让左车+右马
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/11BAKAB1R w - - 0 1",	//让右车+双马
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/1NBAKABNR w - - 0 1",	//让左车+左炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/1NB1KABN1 w - - 0 1",	//让左车+右炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/RNBAKABN1 w - - 0 1",	//让右车+左炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RN11KABN1 w - - 0 1",	//让右车+右炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/R1BAKABNR w - - 0 1",	//让左马+左炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/R1BA1ABNR w - - 0 1",	//让左马+右炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/RNB1KABN1 w - - 0 1",	//让右马+左炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNB1KABN1 w - - 0 1",	//让右马+右炮
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RN2K2NR w - - 0 1",	//让九子
+		"rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/9/9/1BAKAB1 w - - 0 1",	//让车马炮
 	};
 
 	public static boolean IN_BOARD(int sq) {

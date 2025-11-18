@@ -2,9 +2,28 @@
 <resources>
     <string-array name="open_board_types">
         <item>不让子</item>
+        <item>让左车</item>
+        <item>让右车</item>
         <item>让左马</item>
+        <item>让右马</item>
+        <item>让左炮</item>
+        <item>让右炮</item>
+        <item>让双车</item>
         <item>让双马</item>
+        <item>让双炮</item>
+        <item>让左车+左马</item>
+        <item>让左车+右马</item>
+        <item>让右车+双马</item>
+        <item>让左车+左炮</item>
+        <item>让左车+右炮</item>
+        <item>让右车+左炮</item>
+        <item>让右车+右炮</item>
+        <item>让左马+左炮</item>
+        <item>让左马+右炮</item>
+        <item>让右马+左炮</item>
+        <item>让右马+右炮</item>
         <item>让九子</item>
+        <item>让车马炮</item>
     </string-array>
     <string-array name="computer_ai_level">
         <item>入门</item>
@@ -16,5 +35,11 @@
     <string-array name="layout_piece_style">
         <item>卡通</item>
         <item>木纹</item>
+    </string-array>
+    <string-array name="handicap_first_move_types">
+        <item>0步</item>
+        <item>1步</item>
+        <item>2步</item>
+        <item>3步</item>
     </string-array>
 </resources>

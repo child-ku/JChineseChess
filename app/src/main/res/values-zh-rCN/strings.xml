@@ -12,6 +12,8 @@
     <string name="pref_sound_title">音效</string>
     <string name="pref_handicap_title">先走让子</string>
     <string name="pref_handicap_summary">先走一方让子(重开局生效):%s</string>
+    <string name="pref_handicap_first_move_title">让先</string>
+    <string name="pref_handicap_first_move_summary">黑方让红方先手 %s 步</string>
     <string name="pref_level_title">电脑棋力</string>
     <string name="pref_level_summary">电脑棋力的级别:%s</string>
     <string name="pref_who_first_summary">是否让电脑先走(重开局生效)</string>

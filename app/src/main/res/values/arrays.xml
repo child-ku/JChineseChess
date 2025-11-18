@@ -2,9 +2,28 @@
 <resources>
     <string-array name="open_board_types">
         <item>No Handicap</item>
+        <item>Handicap Left Rook</item>
+        <item>Handicap Right Rook</item>
         <item>Handicap Left Knight</item>
+        <item>Handicap Right Knight</item>
+        <item>Handicap Left Cannon</item>
+        <item>Handicap Right Cannon</item>
+        <item>Handicap Both Rooks</item>
         <item>Handicap Both Knights</item>
+        <item>Handicap Both Cannons</item>
+        <item>Handicap Left Rook + Left Knight</item>
+        <item>Handicap Left Rook + Right Knight</item>
+        <item>Handicap Right Rook + Both Knights</item>
+        <item>Handicap Left Rook + Left Cannon</item>
+        <item>Handicap Left Rook + Right Cannon</item>
+        <item>Handicap Right Rook + Left Cannon</item>
+        <item>Handicap Right Rook + Right Cannon</item>
+        <item>Handicap Left Knight + Left Cannon</item>
+        <item>Handicap Left Knight + Right Cannon</item>
+        <item>Handicap Right Knight + Left Cannon</item>
+        <item>Handicap Right Knight + Right Cannon</item>
         <item>Handicap 9 Pieces</item>
+        <item>Handicap Rook, Horse, Cannon</item>
     </string-array>
     <string-array name="computer_ai_level">
         <item>Beginner</item>
@@ -23,6 +42,25 @@
         <item>1</item>
         <item>2</item>
         <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
     </string-array>
     <string-array name="computer_ai_level_value" translatable="false">
         <item>0</item>
@@ -34,5 +72,17 @@
     <string-array name="layout_piece_style_value" translatable="false">
         <item>0</item>
         <item>1</item>
+    </string-array>
+    <string-array name="handicap_first_move_types">
+        <item>0 step</item>
+        <item>1 step</item>
+        <item>2 steps</item>
+        <item>3 steps</item>
+    </string-array>
+    <string-array name="handicap_first_move_types_value" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
     </string-array>
 </resources>
