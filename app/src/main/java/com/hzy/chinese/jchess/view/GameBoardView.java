@@ -156,4 +156,29 @@ public class GameBoardView extends View implements IGameView {
             mCanvas.drawBitmap(mPiecesBitmap[14], null, mPieceDstRectF, null);
         }
     }
+
+    @Override
+    public void shakePiece(int xx, int yy) {
+        // Create a simple shake animation by translating the piece
+        for (int i = 0; i < 10; i++) {
+            final int shakeOffset = (i % 2 == 0) ? 2 : -2;
+            final int finalI = i;
+            
+            postDelayed(() -> {
+                // Clear the canvas and redraw with offset
+                invalidate((int)(xx * mCellWidth - shakeOffset), 
+                          (int)(yy * mCellWidth - shakeOffset), 
+                          (int)((xx + 1) * mCellWidth + shakeOffset), 
+                          (int)((yy + 1) * mCellWidth + shakeOffset));
+            }, finalI * 50);
+        }
+        
+        // Reset after animation
+        postDelayed(() -> {
+            invalidate((int)(xx * mCellWidth), 
+                      (int)(yy * mCellWidth), 
+                      (int)((xx + 1) * mCellWidth), 
+                      (int)((yy + 1) * mCellWidth));
+        }, 500);
+    }
 }

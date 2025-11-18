@@ -34,4 +34,12 @@
         android:key="@string/pref_piece_style_key"
         android:summary="@string/pref_piece_style_summary"
         android:title="@string/pref_piece_title" />
+    <ListPreference
+        android:defaultValue="0"
+        android:dialogTitle="@string/pref_game_mode_title"
+        android:entries="@array/game_mode"
+        android:entryValues="@array/game_mode_value"
+        android:key="@string/pref_game_mode_key"
+        android:summary="@string/pref_game_mode_summary"
+        android:title="@string/pref_game_mode_title" />
 </PreferenceScreen>

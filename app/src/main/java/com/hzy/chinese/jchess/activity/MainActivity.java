@@ -43,6 +43,7 @@ public class MainActivity extends AppCompatActivity
     private boolean mComputerFlip;
     private int mPieceStyle;
     private int mAILevel;
+    private int mGameMode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,6 +90,7 @@ public class MainActivity extends AppCompatActivity
         super.onResume();
         loadDefaultConfig();
         mGameLogic.setLevel(mAILevel);
+        mGameLogic.setGameMode(mGameMode);
         mGameBoard.setPieceTheme(mPieceStyle);
         mGameBoard.invalidate();
     }
@@ -108,6 +110,7 @@ public class MainActivity extends AppCompatActivity
         mComputerFlip = mPreference.getBoolean(getString(R.string.pref_who_first_key), false);
         mPieceStyle = Integer.parseInt(mPreference.getString(getString(R.string.pref_piece_style_key), "0"));
         mAILevel = Integer.parseInt(mPreference.getString(getString(R.string.pref_level_key), "0"));
+        mGameMode = Integer.parseInt(mPreference.getString(getString(R.string.pref_game_mode_key), "0"));
     }
 
     private void initSoundPool() {
@@ -127,6 +130,7 @@ public class MainActivity extends AppCompatActivity
         mGameLogic = mGameBoard.getGameLogic();
         mGameLogic.setCallback(this);
         mGameLogic.setLevel(mAILevel);
+        mGameLogic.setGameMode(mGameMode);
         mGameBoard.setPieceTheme(mPieceStyle);
         // load last saved game
         String lastFen = mPreference.getString(GameConfig.PREF_LAST_FEN, "");

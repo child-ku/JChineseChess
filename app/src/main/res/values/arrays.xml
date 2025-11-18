@@ -17,6 +17,10 @@
         <item>Cartoon</item>
         <item>Wood</item>
     </string-array>
+    <string-array name="game_mode">
+        <item>Standard</item>
+        <item>Jieqi</item>
+    </string-array>
 
     <string-array name="open_board_types_value" translatable="false">
         <item>0</item>
@@ -32,6 +36,10 @@
         <item>4</item>
     </string-array>
     <string-array name="layout_piece_style_value" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="game_mode_value" translatable="false">
         <item>0</item>
         <item>1</item>
     </string-array>

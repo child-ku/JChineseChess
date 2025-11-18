@@ -4,6 +4,7 @@
     <string name="pref_level_key" translatable="false">list_computer_power</string>
     <string name="pref_who_first_key" translatable="false">switch_computer_first</string>
     <string name="pref_piece_style_key" translatable="false">list_chess_style</string>
+    <string name="pref_game_mode_key" translatable="false">list_game_mode</string>
     <string name="github_user_page" translatable="false">https://huzongyao.github.io</string>
     <string name="github_project_page" translatable="false">https://github.com/huzongyao/JChineseChess</string>
     <string name="github_release_page" translatable="false">https://github.com/huzongyao/JChineseChess/releases</string>
@@ -27,6 +28,8 @@
     <string name="pref_who_first_title">Computer Go First</string>
     <string name="pref_piece_title">Chessman UI Style</string>
     <string name="pref_piece_style_summary">Chessman UI Style In Board:%s</string>
+    <string name="pref_game_mode_title">Game Mode</string>
+    <string name="pref_game_mode_summary">Game Mode:%s</string>
     <string name="game_settings">Game Settings</string>
     <string name="new_game_started">A New Game Is Started！</string>
     <string name="load_last_game_finish">Saved Game Is Reloaded！</string>
