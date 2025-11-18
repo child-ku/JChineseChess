@@ -27,6 +27,7 @@ public class GameBoardView extends View implements IGameView {
     private static final int WIDTH_CELL_COUNT = 9;
     private static final int HEIGHT_CELL_COUNT = 10;
     private int mPieceTheme = GameConfig.PIECE_THEME_CARTOON;
+    private int mBoardColor = GameConfig.BOARD_COLOR_ORIGINAL;
 
     private float mCellWidth;
     private Bitmap[] mPiecesBitmap;
@@ -59,7 +60,7 @@ public class GameBoardView extends View implements IGameView {
     private void initView() {
         mGameLogic = new GameLogic(this);
         mPieceDstRectF = new RectF();
-        setBackgroundResource(R.drawable.board);
+        setBoardColor(mBoardColor);
         loadBitmapResources();
     }
 
@@ -72,6 +73,29 @@ public class GameBoardView extends View implements IGameView {
             return;
         mPieceTheme = theme;
         loadBitmapResources();
+    }
+
+    public void setBoardColor(int color) {
+        if (color == mBoardColor)
+            return;
+        mBoardColor = color;
+        switch (color) {
+            case GameConfig.BOARD_COLOR_ORIGINAL:
+                setBackgroundResource(R.drawable.board);
+                break;
+            case GameConfig.BOARD_COLOR_BLUE:
+                setBackgroundColor(getResources().getColor(android.R.color.holo_blue_dark));
+                break;
+            case GameConfig.BOARD_COLOR_GREEN:
+                setBackgroundColor(getResources().getColor(android.R.color.holo_green_dark));
+                break;
+            case GameConfig.BOARD_COLOR_RED:
+                setBackgroundColor(getResources().getColor(android.R.color.holo_red_dark));
+                break;
+            default:
+                setBackgroundResource(R.drawable.board);
+                break;
+        }
     }
 
     private void loadBitmapResources() {

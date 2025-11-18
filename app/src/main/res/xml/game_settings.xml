@@ -34,4 +34,20 @@
         android:key="@string/pref_piece_style_key"
         android:summary="@string/pref_piece_style_summary"
         android:title="@string/pref_piece_title" />
+    <ListPreference
+        android:defaultValue="0"
+        android:dialogTitle="@string/pref_board_color_title"
+        android:entries="@array/board_color_types"
+        android:entryValues="@array/board_color_types_value"
+        android:key="@string/pref_board_color_key"
+        android:summary="@string/pref_board_color_summary"
+        android:title="@string/pref_board_color_title" />
+    <ListPreference
+        android:defaultValue="512"
+        android:dialogTitle="@string/pref_retract_steps_title"
+        android:entries="@array/retract_steps_types"
+        android:entryValues="@array/retract_steps_types_value"
+        android:key="@string/pref_retract_steps_key"
+        android:summary="@string/pref_retract_steps_summary"
+        android:title="@string/pref_retract_steps_title" />
 </PreferenceScreen>
