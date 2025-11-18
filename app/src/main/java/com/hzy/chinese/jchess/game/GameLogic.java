@@ -36,6 +36,9 @@ public class GameLogic implements Runnable {
     private Deque<String> mHistoryList = new ArrayDeque<>();
     private IGameCallback mGameCallback;
     private volatile boolean mDrawBoardFinish;
+    private int gameMode = GameConfig.GAME_MODE_STANDARD;
+    // Jieqi mode: 0 = covered, 1 = revealed
+    private boolean[][] jieqiRevealed = new boolean[9][10];
 
     public GameLogic(IGameView gameView) {
         this(gameView, null);
@@ -64,7 +67,18 @@ public class GameLogic implements Runnable {
                 int yy = y - Position.RANK_TOP;
                 int pc = pos.squares[sq];
                 if (pc > 0) {
-                    mGameView.drawPiece(pc, xx, yy);
+                    if (gameMode == GameConfig.GAME_MODE_JIEQI) {
+                        // In Jieqi mode, draw covered piece if not revealed
+                        if (isJieqiPieceCovered(xx, yy)) {
+                            // Draw covered piece (using a special image)
+                            // Note: We need to add a covered piece image to resources
+                            mGameView.drawPiece(15, xx, yy); // Assuming index 15 is covered piece
+                        } else {
+                            mGameView.drawPiece(pc, xx, yy);
+                        }
+                    } else {
+                        mGameView.drawPiece(pc, xx, yy);
+                    }
                 }
                 if (sq == sqSelected || sq == Position.SRC(mvLast) ||
                         sq == Position.DST(mvLast)) {
@@ -73,6 +87,13 @@ public class GameLogic implements Runnable {
             }
         }
         mDrawBoardFinish = true;
+    }
+    
+    private boolean isJieqiPieceCovered(int xx, int yy) {
+        if (xx < 0 || xx >= 9 || yy < 0 || yy >= 10) {
+            return false;
+        }
+        return !jieqiRevealed[xx][yy];
     }
 
     public String getCurrentFen() {
@@ -92,13 +113,89 @@ public class GameLogic implements Runnable {
         }
     }
 
+    public void setGameMode(int mode) {
+        this.gameMode = mode;
+    }
+    
+    public int getGameMode() {
+        return gameMode;
+    }
+    
     public void restart(boolean flipped, int handicap) {
         if (!thinking) {
             this.flipped = flipped;
             int index = (handicap >= Position.STARTUP_FEN.length || handicap < 0) ? 0 : handicap;
             currentFen = Position.STARTUP_FEN[index];
             mHistoryList.clear();
+            // Initialize jieqi mode
+            if (gameMode == GameConfig.GAME_MODE_JIEQI) {
+                initJieqiMode();
+            }
             startPlay();
+        }
+    }
+    
+    private void initJieqiMode() {
+        // Initialize all pieces as covered in jieqi mode
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 10; j++) {
+                jieqiRevealed[i][j] = false;
+            }
+        }
+        
+        // In jieqi mode, we need to randomize the pieces except kings
+        // Create a list of all pieces except kings
+        java.util.List<Integer> pieces = new java.util.ArrayList<>();
+        
+        // Red pieces (except king)
+        pieces.add(Position.PIECE_ADVISOR + 1); // Red Advisor
+        pieces.add(Position.PIECE_ADVISOR + 1); // Red Advisor
+        pieces.add(Position.PIECE_BISHOP + 1);   // Red Bishop
+        pieces.add(Position.PIECE_BISHOP + 1);   // Red Bishop
+        pieces.add(Position.PIECE_KNIGHT + 1);   // Red Knight
+        pieces.add(Position.PIECE_KNIGHT + 1);   // Red Knight
+        pieces.add(Position.PIECE_ROOK + 1);     // Red Rook
+        pieces.add(Position.PIECE_ROOK + 1);     // Red Rook
+        pieces.add(Position.PIECE_CANNON + 1);   // Red Cannon
+        pieces.add(Position.PIECE_CANNON + 1);   // Red Cannon
+        pieces.add(Position.PIECE_PAWN + 1);     // Red Pawn
+        pieces.add(Position.PIECE_PAWN + 1);     // Red Pawn
+        pieces.add(Position.PIECE_PAWN + 1);     // Red Pawn
+        pieces.add(Position.PIECE_PAWN + 1);     // Red Pawn
+        pieces.add(Position.PIECE_PAWN + 1);     // Red Pawn
+        
+        // Black pieces (except king)
+        pieces.add(Position.PIECE_ADVISOR + 8); // Black Advisor
+        pieces.add(Position.PIECE_ADVISOR + 8); // Black Advisor
+        pieces.add(Position.PIECE_BISHOP + 8);   // Black Bishop
+        pieces.add(Position.PIECE_BISHOP + 8);   // Black Bishop
+        pieces.add(Position.PIECE_KNIGHT + 8);   // Black Knight
+        pieces.add(Position.PIECE_KNIGHT + 8);   // Black Knight
+        pieces.add(Position.PIECE_ROOK + 8);     // Black Rook
+        pieces.add(Position.PIECE_ROOK + 8);     // Black Rook
+        pieces.add(Position.PIECE_CANNON + 8);   // Black Cannon
+        pieces.add(Position.PIECE_CANNON + 8);   // Black Cannon
+        pieces.add(Position.PIECE_PAWN + 8);     // Black Pawn
+        pieces.add(Position.PIECE_PAWN + 8);     // Black Pawn
+        pieces.add(Position.PIECE_PAWN + 8);     // Black Pawn
+        pieces.add(Position.PIECE_PAWN + 8);     // Black Pawn
+        pieces.add(Position.PIECE_PAWN + 8);     // Black Pawn
+        
+        // Shuffle the pieces
+        java.util.Collections.shuffle(pieces);
+        
+        // Place the randomized pieces on the board, preserving king positions
+        int pieceIndex = 0;
+        for (int x = Position.FILE_LEFT; x <= Position.FILE_RIGHT; x++) {
+            for (int y = Position.RANK_TOP; y <= Position.RANK_BOTTOM; y++) {
+                int sq = Position.COORD_XY(x, y);
+                int currentPiece = pos.squares[sq];
+                
+                // If it's not a king, replace with a random piece
+                if ((currentPiece & 7) != Position.PIECE_KING) {
+                    pos.squares[sq] = pieces.get(pieceIndex++);
+                }
+            }
         }
     }
 
@@ -144,7 +241,21 @@ public class GameLogic implements Runnable {
         }
         int sq = (flipped ? Position.SQUARE_FLIP(sq_) : sq_);
         int pc = pos.squares[sq];
+        
         if ((pc & Position.SIDE_TAG(pos.sdPlayer)) != 0) {
+            // Check if this is a Jieqi mode piece that needs to be revealed
+            if (gameMode == GameConfig.GAME_MODE_JIEQI) {
+                int xx = Position.FILE_X(sq) - Position.FILE_LEFT;
+                int yy = Position.RANK_Y(sq) - Position.RANK_TOP;
+                
+                if (!jieqiRevealed[xx][yy]) {
+                    // Reveal the piece
+                    jieqiRevealed[xx][yy] = true;
+                    playSound(RESP_CLICK);
+                    mGameView.postRepaint();
+                    return;
+                }
+            }
             if (sqSelected > 0) {
                 drawSquare(sqSelected);
             }
@@ -159,10 +270,19 @@ public class GameLogic implements Runnable {
         } else if (sqSelected > 0) {
             int mv = Position.MOVE(sqSelected, sq);
             if (!pos.legalMove(mv)) {
+                playSound(RESP_ILLEGAL);
+                // Shake the selected piece to indicate illegal move
+                int selectedX = Position.FILE_X(sqSelected) - Position.FILE_LEFT;
+                int selectedY = Position.RANK_Y(sqSelected) - Position.RANK_TOP;
+                mGameView.shakePiece(selectedX, selectedY);
                 return;
             }
             if (!pos.makeMove(mv)) {
                 playSound(RESP_ILLEGAL);
+                // Shake the selected piece to indicate illegal move
+                int selectedX = Position.FILE_X(sqSelected) - Position.FILE_LEFT;
+                int selectedY = Position.RANK_Y(sqSelected) - Position.RANK_TOP;
+                mGameView.shakePiece(selectedX, selectedY);
                 return;
             }
             int response = pos.inCheck() ? RESP_CHECK :

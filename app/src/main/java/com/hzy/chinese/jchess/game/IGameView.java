@@ -8,4 +8,6 @@ public interface IGameView {
     void drawPiece(int pc, int xx, int yy);
 
     void drawSelected(int xx, int yy);
+    
+    void shakePiece(int xx, int yy);
 }

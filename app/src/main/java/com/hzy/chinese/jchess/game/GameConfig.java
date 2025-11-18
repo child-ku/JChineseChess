@@ -27,6 +27,9 @@ public class GameConfig {
 
     public static final int PIECE_THEME_CARTOON = 0;
     public static final int PIECE_THEME_WOOD = 1;
+    
+    public static final int GAME_MODE_STANDARD = 0;
+    public static final int GAME_MODE_JIEQI = 1;
 
     public static final int[] SOUND_RES_ARRAY = {
             R.raw.click, R.raw.illegal, R.raw.move,
@@ -40,7 +43,7 @@ public class GameConfig {
             R.drawable.rn, R.drawable.rr, R.drawable.rc,
             R.drawable.rp, R.drawable.bk, R.drawable.ba,
             R.drawable.bb, R.drawable.bn, R.drawable.br,
-            R.drawable.bc, R.drawable.bp, R.drawable.selected
+            R.drawable.bc, R.drawable.bp, R.drawable.selected, R.drawable.covered
     };
 
     public static final int[] PIECE_RES_CARTOON = {
@@ -48,6 +51,6 @@ public class GameConfig {
             R.drawable.rn2, R.drawable.rr2, R.drawable.rc2,
             R.drawable.rp2, R.drawable.bk2, R.drawable.ba2,
             R.drawable.bb2, R.drawable.bn2, R.drawable.br2,
-            R.drawable.bc2, R.drawable.bp2, R.drawable.selected2
+            R.drawable.bc2, R.drawable.bp2, R.drawable.selected2, R.drawable.covered
     };
 }
