@@ -16,4 +16,6 @@ public interface IGameCallback {
     void postStartThink();
 
     void postEndThink();
+
+    void postUpdateTimer(long redTime, long blackTime);
 }

@@ -34,4 +34,28 @@
         android:key="@string/pref_piece_style_key"
         android:summary="@string/pref_piece_style_summary"
         android:title="@string/pref_piece_title" />
+    <ListPreference
+        android:defaultValue="180"
+        android:dialogTitle="@string/pref_game_time_title"
+        android:entries="@array/game_time_options"
+        android:entryValues="@array/game_time_values"
+        android:key="@string/pref_game_time_key"
+        android:summary="@string/pref_game_time_summary"
+        android:title="@string/pref_game_time_title" />
+    <ListPreference
+        android:defaultValue="20"
+        android:dialogTitle="@string/pref_move_time_title"
+        android:entries="@array/move_time_options"
+        android:entryValues="@array/move_time_values"
+        android:key="@string/pref_move_time_key"
+        android:summary="@string/pref_move_time_summary"
+        android:title="@string/pref_move_time_title" />
+    <ListPreference
+        android:defaultValue="10"
+        android:dialogTitle="@string/pref_read_time_title"
+        android:entries="@array/read_time_options"
+        android:entryValues="@array/read_time_values"
+        android:key="@string/pref_read_time_key"
+        android:summary="@string/pref_read_time_summary"
+        android:title="@string/pref_read_time_title" />
 </PreferenceScreen>

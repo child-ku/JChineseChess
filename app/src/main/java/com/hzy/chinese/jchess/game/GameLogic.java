@@ -7,6 +7,8 @@ import com.hzy.chinese.jchess.xqwlight.Search;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Timer;
+import java.util.TimerTask;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -37,6 +39,17 @@ public class GameLogic implements Runnable {
     private IGameCallback mGameCallback;
     private volatile boolean mDrawBoardFinish;
 
+    // Timer variables
+    private int gameTime = GameConfig.DEFAULT_GAME_TIME; // 局时（秒）
+    private int moveTime = GameConfig.DEFAULT_MOVE_TIME; // 步时（秒）
+    private int readTime = GameConfig.DEFAULT_READ_TIME; // 读秒（秒）
+    private long redTimeLeft = gameTime * 1000; // 红方剩余时间
+    private long blackTimeLeft = gameTime * 1000; // 黑方剩余时间
+    private long currentPlayerTimeLeft = redTimeLeft; // 当前玩家剩余时间
+    private boolean isRedTurn = true; // 当前是否红方回合
+    private Timer timer;
+    private TimerTask timerTask;
+
     public GameLogic(IGameView gameView) {
         this(gameView, null);
     }
@@ -49,6 +62,13 @@ public class GameLogic implements Runnable {
 
     public void setLevel(int level) {
         this.level = level;
+    }
+
+    public void setTimerConfig(int gameTime, int moveTime, int readTime) {
+        this.gameTime = gameTime;
+        this.moveTime = moveTime;
+        this.readTime = readTime;
+        resetTimer();
     }
 
     public void setCallback(IGameCallback callback) {
@@ -115,6 +135,8 @@ public class GameLogic implements Runnable {
     private void startPlay() {
         pos.fromFen(currentFen);
         sqSelected = mvLast = 0;
+        resetTimer();
+        startTimer();
         if (flipped && pos.sdPlayer == 0) {
             thinking();
         } else {
@@ -174,6 +196,10 @@ public class GameLogic implements Runnable {
             sqSelected = 0;
             drawMove(mv);
             playSound(response);
+            
+            // 切换玩家计时器
+            switchPlayerTimer();
+            
             if (!getResult()) {
                 thinking();
             } else {
@@ -197,6 +223,81 @@ public class GameLogic implements Runnable {
     private void playSound(int response) {
         if (mGameCallback != null) {
             mGameCallback.postPlaySound(response);
+        }
+    }
+
+    private void resetTimer() {
+        stopTimer();
+        redTimeLeft = gameTime * 1000;
+        blackTimeLeft = gameTime * 1000;
+        isRedTurn = pos.sdPlayer == Position.RED;
+        currentPlayerTimeLeft = isRedTurn ? redTimeLeft : blackTimeLeft;
+    }
+
+    private void startTimer() {
+        timer = new Timer();
+        timerTask = new TimerTask() {
+            @Override
+            public void run() {
+                if (thinking) return;
+                
+                currentPlayerTimeLeft -= 1000;
+                
+                // 更新显示
+                updateTimerDisplay();
+                
+                // 检查时间是否用完
+                if (currentPlayerTimeLeft <= 0) {
+                    // 时间用完，判定当前玩家输棋
+                    stopTimer();
+                    
+                    // 判定胜负
+                    if (isRedTurn) {
+                        // 红方时间用完，黑方胜
+                        playSound(RESP_LOSS);
+                        showMessage(R.string.play_too_long_as_lose);
+                    } else {
+                        // 黑方时间用完，红方胜
+                        playSound(RESP_WIN);
+                        showMessage(R.string.pc_play_too_long_as_lose);
+                    }
+                }
+            }
+        };
+        timer.schedule(timerTask, 1000, 1000);
+    }
+
+    private void stopTimer() {
+        if (timer != null) {
+            timer.cancel();
+            timer = null;
+        }
+        if (timerTask != null) {
+            timerTask.cancel();
+            timerTask = null;
+        }
+    }
+
+    private void updateTimerDisplay() {
+        if (mGameCallback != null) {
+            mGameCallback.postUpdateTimer(redTimeLeft, blackTimeLeft);
+        }
+    }
+
+    private void switchPlayerTimer() {
+        // 保存当前玩家剩余时间
+        if (isRedTurn) {
+            redTimeLeft = currentPlayerTimeLeft;
+        } else {
+            blackTimeLeft = currentPlayerTimeLeft;
+        }
+        // 切换玩家
+        isRedTurn = !isRedTurn;
+        // 设置新玩家的剩余时间
+        currentPlayerTimeLeft = isRedTurn ? redTimeLeft : blackTimeLeft;
+        // 如果是步时制，重置当前步的时间
+        if (moveTime > 0) {
+            currentPlayerTimeLeft = moveTime * 1000;
         }
     }
 
@@ -228,6 +329,10 @@ public class GameLogic implements Runnable {
         if (pos.captured()) {
             pos.setIrrev();
         }
+        
+        // AI走棋完成，切换玩家计时器
+        switchPlayerTimer();
+        
         getResult(response);
         thinking = false;
         mGameView.postRepaint();

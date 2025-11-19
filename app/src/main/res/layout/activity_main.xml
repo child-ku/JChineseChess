@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,14 +10,43 @@
         android:id="@+id/game_board"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center" />
+        android:layout_centerInParent="true" />
 
     <ProgressBar
         android:id="@+id/game_progress"
         style="?android:attr/progressBarStyleLargeInverse"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
+        android:layout_centerInParent="true"
         android:visibility="gone" />
 
-</FrameLayout>
+    <!-- Timer display -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/red_time_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="红方: 03:00"
+            android:textSize="20sp"
+            android:textColor="#FF0000"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/black_time_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="黑方: 03:00"
+            android:textSize="20sp"
+            android:textColor="#000000"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+</RelativeLayout>
