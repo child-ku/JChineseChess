@@ -34,6 +34,10 @@ public class MainActivity extends AppCompatActivity
     GameBoardView mGameBoard;
     @BindView(R.id.game_progress)
     ProgressBar mGameProgress;
+    @BindView(R.id.red_time_text)
+    TextView mRedTimeText;
+    @BindView(R.id.black_time_text)
+    TextView mBlackTimeText;
     private SoundPool mSoundPool;
     private LinkedList<Integer> mSoundList;
     private GameLogic mGameLogic;
@@ -108,6 +112,12 @@ public class MainActivity extends AppCompatActivity
         mComputerFlip = mPreference.getBoolean(getString(R.string.pref_who_first_key), false);
         mPieceStyle = Integer.parseInt(mPreference.getString(getString(R.string.pref_piece_style_key), "0"));
         mAILevel = Integer.parseInt(mPreference.getString(getString(R.string.pref_level_key), "0"));
+        // 加载计时设置
+        int gameTime = Integer.parseInt(mPreference.getString(getString(R.string.pref_game_time_key), String.valueOf(GameConfig.DEFAULT_GAME_TIME)));
+        int moveTime = Integer.parseInt(mPreference.getString(getString(R.string.pref_move_time_key), String.valueOf(GameConfig.DEFAULT_MOVE_TIME)));
+        int readTime = Integer.parseInt(mPreference.getString(getString(R.string.pref_read_time_key), String.valueOf(GameConfig.DEFAULT_READ_TIME)));
+        // 将计时设置传递给GameLogic
+        mGameLogic.setTimerConfig(gameTime, moveTime, readTime);
     }
 
     private void initSoundPool() {
@@ -169,5 +179,20 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void postEndThink() {
         runOnUiThread(() -> mGameProgress.setVisibility(View.GONE));
+    }
+
+    @Override
+    public void postUpdateTimer(long redTime, long blackTime) {
+        runOnUiThread(() -> {
+            mRedTimeText.setText(formatTime(redTime));
+            mBlackTimeText.setText(formatTime(blackTime));
+        });
+    }
+
+    private String formatTime(long milliseconds) {
+        long seconds = milliseconds / 1000;
+        long minutes = seconds / 60;
+        long secs = seconds % 60;
+        return String.format("%02d:%02d", minutes, secs);
     }
 }

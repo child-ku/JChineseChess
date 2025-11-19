@@ -50,4 +50,12 @@ public class GameConfig {
             R.drawable.bb2, R.drawable.bn2, R.drawable.br2,
             R.drawable.bc2, R.drawable.bp2, R.drawable.selected2
     };
+
+    // Timer configuration
+    public static final String PREF_GAME_TIME = "list_game_time"; // 局时
+    public static final String PREF_MOVE_TIME = "list_move_time"; // 步时
+    public static final String PREF_READ_TIME = "list_read_time"; // 读秒
+    public static final int DEFAULT_GAME_TIME = 180; // 3分钟
+    public static final int DEFAULT_MOVE_TIME = 20; // 20秒
+    public static final int DEFAULT_READ_TIME = 10; // 10秒
 }
